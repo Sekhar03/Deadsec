@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>Deadsec — Tactical Dashboard</title>
+  <meta name="author" content="Sekhar">
+  <link rel='stylesheet' href='styles.css' />
+</head>
+<body>
+  <header class='header'>
+    <div style="display: flex; flex-direction: column;">
+        <h1 style="color: #ff3e3e; font-family: monospace; letter-spacing: -0.05em;">DEADSEC</h1>
+        <span style="font-size: 0.6rem; letter-spacing: 0.4em; opacity: 0.7; color: #ff3e3e; font-weight: 800; margin-top: -0.5rem;">PRIMARY OPERATOR: SEKHAR</span>
+    </div>
+    <button id='themeToggle' aria-label='Toggle theme'>Toggle Stealth</button>
+  </header>
+
+  <main class='container'>
+    <section class='card'>
+      <h2>Milestone Progress</h2>
+      <p>Track delivery progress for this project.</p>
+      <div class='progress'>
+        <div id='progressBar' style="position: relative; overflow: hidden; background: linear-gradient(90deg, #ff3e3e, #000);">
+            <div class="glitch-line"></div>
+        </div>
+      </div>
+      <style>
+        .progress { height: 10px; background: rgba(255, 62, 62, 0.1); border-radius: 2px; overflow: hidden; margin: 1.5rem 0; border: 1px solid rgba(255, 62, 62, 0.2); }
+        #progressBar { height: 100%; width: 35%; transition: width 0.3s cubic-bezier(1, 0, 0, 1); }
+        .glitch-line { 
+            position: absolute; top: 0; left: 0; width: 10%; height: 100%; 
+            background: rgba(255, 255, 255, 0.8);
+            animation: glitch-pulse 1.5s infinite;
+        }
+        @keyframes glitch-pulse { 0% { left: -100%; } 50% { left: 100%; } 100% { left: 100%; } }
+      </style>
+      <p style="font-family: monospace; font-size: 0.8rem; opacity: 0.6;"><span id='progressLabel'>35</span>% BREACH_STABILIZED</p>
+    </section>
+
+    <section class='card'>
+      <h2>Action Items</h2>
+      <form id='taskForm'>
+        <input id='taskInput' type='text' placeholder='Add a task...' required />
+        <button type='submit'>Add</button>
+      </form>
+      <ul id='taskList'></ul>
+    </section>
+
+    <section class='card'>
+      <h2>Project Notes</h2>
+      <textarea id='notes' rows='6' placeholder='Capture key decisions and updates...'></textarea>
+    </section>
+  </main>
+
+  <script src='app.js'></script>
+</body>
+</html>
